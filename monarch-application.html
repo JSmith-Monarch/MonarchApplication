@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monarch Airlines Application</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-purple-100 flex items-center justify-center min-h-screen">
+
+<section class="bg-white p-10 rounded-2xl shadow-xl w-full max-w-lg">
+  <h1 class="text-3xl font-bold text-center text-purple-800 mb-6">Monarch Airlines Application</h1>
+
+  <form id="applicationForm" class="space-y-8">
+    <!-- Section 1: Personal Info -->
+    <div class="section">
+      <h2 class="text-xl font-semibold text-purple-700 mb-3">General Information</h2>
+      <div class="space-y-4">
+<input type="text" name="roleplay_name" placeholder="Enter a Roleplay Name" class="w-full p-3 border rounded-lg" required>
+<input type="number" name="age" placeholder="What is your Age?" class="w-full p-3 border rounded-lg" required>
+<input type="text" name="roblox" placeholder="What is your Roblox Username?" class="w-full p-3 border rounded-lg" required>
+<input type="text" name="discord" placeholder="What is your Discord Username?" class="w-full p-3 border rounded-lg" required>      </div>
+      <div class="text-right mt-4">
+        <button type="button" class="next bg-purple-800 text-white px-6 py-2 rounded-lg hover:bg-purple-900 transition">Next</button>
+      </div>
+    </div>
+
+<!-- Section 2: Position -->
+<div class="section hidden">
+  <h2 class="text-xl font-semibold text-purple-700 mb-3">Position Information</h2>
+  
+  <!-- Question 1 -->
+  <select name="position" class="w-full p-3 border rounded-lg mb-4" required>
+    <option value="">Select a position</option>
+    <option value="flight_deck">Flight Deck</option>
+    <option value="cabin_crew">Cabin Crew</option>
+    <option value="ground_crew">Ground Crew</option>
+    <option value="airport_security">Airport Security</option>
+    <option value="customer_service_agent">Customer Service Agent</option>
+  </select>
+
+  <!-- Question 2 -->
+  <select name="position" class="w-full p-3 border rounded-lg mb-4" required>
+    <option value="">How many flights can you attend per week?</option>
+    <option value="1_3">1 to 3</option>
+    <option value="4_5">4 to 5</option>
+    <option value="6_or_more">6 or more</option>
+
+  <!-- Question 3 -->
+  <input type="text" name="flights_per_week" placeholder="How many flights are you able to attend per week?" 
+         class="w-full p-3 border rounded-lg mb-4" required>
+
+  <!-- Navigation Buttons -->
+  <div class="flex justify-between mt-4">
+    <button type="button" class="prev bg-gray-400 text-white px-6 py-2 rounded-lg hover:bg-gray-500 transition">Previous</button>
+    <button type="button" class="next bg-purple-800 text-white px-6 py-2 rounded-lg hover:bg-purple-900 transition">Next</button>
+  </div>
+</div>
+
+<!-- Section 3: Experience -->
+<div class="section hidden">
+  <h2 class="text-xl font-semibold text-purple-700 mb-3">Experience</h2>
+  <textarea name="experience" placeholder="Previous experience in airlines" rows="4" 
+            class="w-full p-3 border rounded-lg" required></textarea>
+  <div class="flex justify-between mt-4">
+    <button type="button" class="prev bg-gray-400 text-white px-6 py-2 rounded-lg hover:bg-gray-500 transition">Previous</button>
+    <button type="button" class="next bg-purple-800 text-white px-6 py-2 rounded-lg hover:bg-purple-900 transition">Next</button>
+  </div>
+</div>
+
+    <!-- Section 4: Motivation -->
+    <div class="section hidden">
+      <h2 class="text-xl font-semibold text-purple-700 mb-3">Motivation</h2>
+      <textarea name="motivation" placeholder="Why do you want to join Monarch Airlines as the position you selected?" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+
+  <input type="text" name="choose_other_overs" placeholder="Why should we choose you over others?" 
+         class="w-full p-3 border rounded-lg mb-4" required>
+
+      <div class="flex justify-between mt-4">
+        <button type="button" class="prev bg-gray-400 text-white px-6 py-2 rounded-lg hover:bg-gray-500 transition">Previous</button>
+        <button type="button" class="next bg-purple-800 text-white px-6 py-2 rounded-lg hover:bg-purple-900 transition">Next</button>
+      </div>
+    </div>
+
+<!-- Section 5: Scenarios -->
+<div class="section hidden">
+  <h2 class="text-xl font-semibold text-purple-700 mb-3">Scenario Question</h2>
+
+  <!-- Flight Deck scenario -->
+  <div class="scenario hidden" data-position="flight_deck">
+    <p class="mb-2">You are performing your pre-flight inspection on your plane and you notice that something is wrong. What would you do?</p>
+    <textarea name="scenario_flight_deck" placeholder="Your answer" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+  </div>
+
+  <!-- Cabin Crew scenario -->
+  <div class="scenario hidden" data-position="cabin_crew">
+    <p class="mb-2">A passenger refuses to follow safety instructions. How do you respond?</p>
+    <textarea name="scenario_cabin" placeholder="Your answer" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+  </div>
+
+  <!-- Ground Crew scenario -->
+  <div class="scenario hidden" data-position="ground_crew">
+    <p class="mb-2">Whilst passengers are boarding, you notice that some of the passengers have started running off. How would you handle this?</p>
+    <textarea name="scenario_ground" placeholder="Your answer" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+  </div>
+
+  <!-- Airport Security scenario -->
+  <div class="scenario hidden" data-position="airport_security">
+    <p class="mb-2">
+      A passenger refuses to go through the security scanner and becomes confrontational. How do you handle this situation while ensuring safety?
+    </p>
+    <textarea name="scenario_airport_security" placeholder="Your answer" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+  </div>
+
+  <!-- Customer Service Agent scenario -->
+  <div class="scenario hidden" data-position="customer_service_agent">
+    <p class="mb-2">
+      A passenger arrives late and is upset about missing their flight. How do you assist them?
+    </p>
+    <textarea name="scenario_customer_service" placeholder="Your answer" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+  </div>
+
+  <div class="flex justify-between mt-4">
+    <button type="button" class="prev bg-gray-400 text-white px-6 py-2 rounded-lg hover:bg-gray-500 transition">Previous</button>
+    <button type="submit" class="bg-purple-800 text-white px-6 py-2 rounded-lg hover:bg-purple-900 transition">Submit Application</button>
+  </div>
+</div>
+
+  </form>
+</section>
+
+<script>
+const sections = document.querySelectorAll('.section');
+let current = 0;
+
+function showSection(index) {
+  sections.forEach((section, i) => {
+    section.classList.toggle('hidden', i !== index);
+  });
+}
+
+// Function to show only the scenario for the chosen position
+function showScenario() {
+  const positionSelect = document.querySelector('select[name="position"]');
+  const selected = positionSelect.value;
+
+  const scenarios = document.querySelectorAll('.scenario');
+  scenarios.forEach(s => {
+    if (s.dataset.position === selected) {
+      s.classList.remove('hidden');
+      s.querySelector('textarea').setAttribute('required', 'required'); // make required
+    } else {
+      s.classList.add('hidden');
+      s.querySelector('textarea').removeAttribute('required'); // remove required
+    }
+  });
+}
+
+// Next buttons
+document.querySelectorAll('.next').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const inputs = sections[current].querySelectorAll('input, select, textarea');
+    let allValid = true;
+
+    inputs.forEach(input => {
+      if (!input.checkValidity()) {
+        allValid = false;
+        input.reportValidity(); // Shows browser validation popup
+      }
+    });
+
+    if (allValid) {
+      current++;
+      showSection(current);
+
+      // If entering the last section (scenarios), show the correct scenario
+      if (current === sections.length - 1) {
+        showScenario();
+      }
+    }
+  });
+});
+
+// Previous buttons
+document.querySelectorAll('.prev').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (current > 0) {
+      current--;
+      showSection(current);
+    }
+  });
+});
+
+// Initialize first section
+showSection(current);
+</script>
+
+</body>
+</html>
